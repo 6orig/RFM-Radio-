@@ -27,7 +27,9 @@ import java.io.IOException;
 public final class OnlineRadioService extends Service {
     public static final String ACTION_PLAY = "com.vlad805.fmradio.online.PLAY";
     public static final String ACTION_STOP = "com.vlad805.fmradio.online.STOP";
-    public static final String EXTRA_STATION = "station";
+    public static final String EXTRA_NAME = "name";
+    public static final String EXTRA_URL = "url";
+    public static final String EXTRA_UUID = "uuid";
     private static final String CHANNEL = "online_radio";
     private static final int NOTIFICATION_ID = 41;
     private final IBinder binder = new LocalBinder();
@@ -35,7 +37,8 @@ public final class OnlineRadioService extends Service {
     private final Runnable connectionTimeout = () -> stopPlayback("Connection timed out. Try again or choose another station.");
     private MediaPlayer player;
     private AudioManager audioManager;
-    private int station = -1;
+    private String stationName = "";
+    private String stationUrl = "";
     private String status = "Choose a station to listen";
     private boolean active;
     private Runnable listener;
@@ -60,24 +63,29 @@ public final class OnlineRadioService extends Service {
         if (ACTION_STOP.equals(intent.getAction())) {
             stopPlayback("Playback paused");
         } else if (ACTION_PLAY.equals(intent.getAction())) {
-            int index = intent.getIntExtra(EXTRA_STATION, -1);
+            String name = intent.getStringExtra(EXTRA_NAME);
+            String url = intent.getStringExtra(EXTRA_URL);
+            String uuid = intent.getStringExtra(EXTRA_UUID);
             // A foreground-service launch must post a notification promptly.
             startForeground(NOTIFICATION_ID, notification("Connecting…"));
-            play(index);
+            play(name, url);
+            if (active && uuid != null) new Thread(() -> RadioDirectory.countClick(uuid), "radio-click").start();
         } else stopSelf();
         return START_NOT_STICKY;
     }
     public void setListener(Runnable listener) { this.listener = listener; }
-    public int getStation() { return station; }
+    public String getStationName() { return stationName; }
+    public String getStationUrl() { return stationUrl; }
     public String getStatus() { return status; }
     public boolean isActive() { return active; }
 
     private void changed() { if (listener != null) listener.run(); }
     @SuppressWarnings("deprecation")
-    private void play(int index) {
+    private void play(String name, String url) {
         releasePlayer();
-        if (index < 0 || index >= Stations.URLS.length) { stopPlayback("Station unavailable"); return; }
-        station = index;
+        if (name == null || name.trim().isEmpty() || !RadioDirectory.safeStream(url)) { stopPlayback("Station unavailable"); return; }
+        stationName = name;
+        stationUrl = url;
         if (audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
             stopPlayback("Audio is in use by another app"); return;
         }
@@ -108,7 +116,7 @@ public final class OnlineRadioService extends Service {
                 return true;
             });
             next.setOnCompletionListener(mp -> { if (player == mp) stopPlayback("Stream ended. Tap play to reconnect."); });
-            next.setDataSource(Stations.URLS[index]);
+            next.setDataSource(url);
             next.prepareAsync();
             updateNotification();
         } catch (IOException | IllegalArgumentException | IllegalStateException | SecurityException e) {
@@ -141,7 +149,7 @@ public final class OnlineRadioService extends Service {
         PendingIntent content = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         return new NotificationCompat.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_tuner)
-                .setContentTitle(station >= 0 ? Stations.NAMES[station] : getString(R.string.app_name))
+                .setContentTitle(stationName.isEmpty() ? getString(R.string.app_name) : stationName)
                 .setContentText(text).setContentIntent(content).setOngoing(true)
                 .setCategory(NotificationCompat.CATEGORY_TRANSPORT).setOnlyAlertOnce(true)
                 .addAction(android.R.drawable.ic_media_pause, "Stop", serviceIntent(ACTION_STOP))

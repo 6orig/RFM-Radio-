@@ -1,6 +1,6 @@
 # App Architecture: AI Reference
 
-> Current launcher: `WelcomeActivity` → `OnlineRadioActivity` → `online/OnlineRadioService` for HTTPS streams in `online/Stations`. The foreground service owns `MediaPlayer`, audio focus, timeout, and playback notification. The manifest exposes no root-dependent FM components. The hardware FM architecture described below is retained legacy source, not the active user-facing flow.
+> Current launcher: `WelcomeActivity` → `OnlineRadioActivity` → `online/OnlineRadioService` for HTTPS streams in `online/Stations` and the community Radio Browser directory (`online/RadioDirectory`). The foreground service owns `MediaPlayer`, audio focus, timeout, and playback notification. The manifest exposes no root-dependent FM components. The hardware FM architecture described below is retained legacy source, not the active user-facing flow.
 
 Deep second-level reference for the Java/Android side of RFM-Radio. The
 dense auto-loaded summary lives in `app/AGENTS.md`; this document holds the

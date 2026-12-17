@@ -2,7 +2,7 @@
 
 RFM Radio now opens an internet-radio player. **No root access or FM tuner is required.** An internet connection is required; streams can use mobile data. Pick a station and tap Listen, or tap a station to start it. Playback continues in the background with a stop notification (notification visibility on Android 13+ depends on permission). Streams are operated by their respective broadcasters and may change or become unavailable.
 
-The app includes Radio Paradise, SomaFM Groove Salad, FIP and BBC World Service. The launcher icon supports Android 13+ themed icons on compatible launchers. The welcome screen and player use Material 3 dynamic colors where available and support tablets.
+The app starts with 27 Arabic-language stations, including Iraqi and Quran stations. It uses the free community-maintained Radio Browser directory to browse Arabic-language stations by country or Quran tag. Metadata may be incomplete or multilingual; availability and HTTPS support vary by broadcaster. Directory queries and station-play counts are sent to Radio Browser; streams connect directly to broadcasters. The launcher icon supports Android 13+ themed icons on compatible launchers. The welcome screen and player use Material 3 dynamic colors where available and support tablets.
 
 The legacy hardware FM implementation remains in the source tree, but its activities, widgets, recording and root-dependent service are not exposed by this app's manifest. The notes below describe that legacy implementation and build pipeline, not the current internet-radio feature set.
 

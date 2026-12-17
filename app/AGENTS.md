@@ -1,6 +1,6 @@
 # app/ — Java/Android Auto-Context
 
-> Current launcher: `WelcomeActivity` → `OnlineRadioActivity` → `online/OnlineRadioService` for HTTPS streams in `online/Stations`. The foreground service owns `MediaPlayer`, audio focus, timeout, and playback notification. The manifest exposes no root-dependent FM components. The hardware FM architecture described below is retained legacy source, not the active user-facing flow.
+> Current launcher: `WelcomeActivity` → `OnlineRadioActivity` → `online/OnlineRadioService` for HTTPS streams in `online/Stations` and the community Radio Browser directory (`online/RadioDirectory`). The foreground service owns `MediaPlayer`, audio focus, timeout, and playback notification. The manifest exposes no root-dependent FM components. The hardware FM architecture described below is retained legacy source, not the active user-facing flow.
 
 Android application of RFM-Radio. Java root:
 `app/src/main/java/com/vlad805/fmradio/` (~75 files). `FMService` runs in the
