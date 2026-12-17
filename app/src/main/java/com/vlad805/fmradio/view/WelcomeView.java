@@ -29,7 +29,7 @@ public final class WelcomeView extends View {
     public WelcomeView(Context context) {
         super(context);
         background = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface);
-        primary = MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimary);
+        primary = MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary);
         onPrimary = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnPrimary);
         primaryContainer = MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimaryContainer);
         secondaryContainer = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSecondaryContainer);
