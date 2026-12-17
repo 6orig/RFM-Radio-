@@ -4,6 +4,8 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
+import android.view.Gravity;
+import android.widget.FrameLayout;
 import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
@@ -131,7 +133,21 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             return;
         }
 
-        setContentView(R.layout.activity_main);
+        if (getResources().getConfiguration().smallestScreenWidthDp >= 600) {
+            // Keep the tuner and controls comfortably reachable on wide tablets.
+            FrameLayout frame = new FrameLayout(this);
+            android.util.TypedValue background = new android.util.TypedValue();
+            getTheme().resolveAttribute(android.R.attr.colorBackground, background, true);
+            frame.setBackgroundColor(background.data);
+            View content = getLayoutInflater().inflate(R.layout.activity_main, frame, false);
+            int maxWidth = (int) (720 * getResources().getDisplayMetrics().density);
+            int width = Math.min(getResources().getDisplayMetrics().widthPixels, maxWidth);
+            frame.addView(content, new FrameLayout.LayoutParams(width,
+                    FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
+            setContentView(frame);
+        } else {
+            setContentView(R.layout.activity_main);
+        }
 
         mToast = Toast.create(this);
         mFavoriteController = FavoriteController.get(this);

@@ -1,4 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+	<string name="welcome_ahmed" translatable="false">Welcome Ahmed</string>
+	<string name="welcome_subtitle">Your radio, ready when you are.</string>
 	<string name="app_name">RFM Radio</string>
 	<string name="main_activity_label" translatable="false">RFM Radio</string>
 	<string name="toggle_play_pause">Play</string>
