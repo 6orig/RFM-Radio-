@@ -3,7 +3,7 @@
 	<bool name="rfm_light_system_bars">false</bool>
 
 	<!-- Legacy & Android references -->
-	<color name="ic_launcher_background">#DCE5FF</color>
+	<color name="ic_launcher_background">#AAB9CC</color>
 	<color name="primary_blue">#8AB4F8</color>
 	<color name="text_primary">#E3E3E3</color>
 	<color name="text_secondary">#9AA0A6</color>

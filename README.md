@@ -1,34 +1,10 @@
-# Real FM Radio [![Releases](https://img.shields.io/github/downloads/vladislav805/RFM-Radio/total)](https://github.com/vladislav805/RFM-Radio/releases/latest)
+# RFM Radio — Internet Radio
 
-<table>
-<tr>
-<td valign="top">
+RFM Radio now opens an internet-radio player. **No root access or FM tuner is required.** An internet connection is required; streams can use mobile data. Pick a station and tap Listen, or tap a station to start it. Playback continues in the background with a stop notification (notification visibility on Android 13+ depends on permission). Streams are operated by their respective broadcasters and may change or become unavailable.
 
-Real FM hardware radio app for rooted Android devices (Qualcomm Snapdragon and Samsung Exynos S610).
+The app includes Radio Paradise, SomaFM Groove Salad, FIP and BBC World Service. The launcher icon supports Android 13+ themed icons on compatible launchers. The welcome screen and player use Material 3 dynamic colors where available and support tablets.
 
-[<img alt="IzzyRepo" src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" width="176" />](https://apt.izzysoft.de/fdroid/index/apk/com.vlad805.fmradio)
-
-### Requirements
-
-- Android 6.0+ (SDK 23+).
-- Root access is required, especially on AOSP-based ROMs.
-
-### Features
-
-- Live FM playback using supported hardware backend.
-- RDS metadata: PS, RT, RT+, PTY, PTYN, CT, TP, TA, M/S, ECC, AF.
-- Recording to `.wav` (16-bit PCM), `.mp3` (96–320 kbps CBR), and `.opus` (48–160 kbps VBR) in stereo or mono with embedded RDS, signal telemetry, and waveform metadata.
-- Built-in recordings browser, player (live RDS/signal replay, waveform scrubbing), lossless trimmer, and MP4 video export.
-- Favorites (presets) with multiple custom lists stored in SQLite, plus JSON/ZIP import & export.
-- Homescreen widgets (`4×1` and `2×1`) and Material 3 Light/Dark/System themes.
-- Optional diagnostic logging (disabled by default): filtered FM/audio `logcat` capture in RAM with live preview and manual ZIP export for bug reports.
-
-</td>
-<td width="280" align="center" valign="middle">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="260" alt="Main screen"/>
-</td>
-</tr>
-</table>
+The legacy hardware FM implementation remains in the source tree, but its activities, widgets, recording and root-dependent service are not exposed by this app's manifest. The notes below describe that legacy implementation and build pipeline, not the current internet-radio feature set.
 
 ## Tested devices
 

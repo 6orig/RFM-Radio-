@@ -2,10 +2,10 @@
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
     <!-- Rounded radio silhouette stays inside the adaptive-icon safe area. -->
-    <path android:fillColor="#263E73"
+    <path android:fillColor="#17365F"
         android:pathData="M36,40 L65,30 Q67,29 68,31 Q69,33 66,34 L48,40 L70,40 Q77,40 77,47 L77,68 Q77,75 70,75 L38,75 Q31,75 31,68 L31,47 Q31,41 36,40 Z" />
-    <path android:fillColor="#DCE5FF"
+    <path android:fillColor="#AAB9CC"
         android:pathData="M39,48 Q39,46 41,46 L67,46 Q69,46 69,48 L69,52 Q69,54 67,54 L41,54 Q39,54 39,52 Z" />
-    <path android:fillColor="#DCE5FF"
+    <path android:fillColor="#AAB9CC"
         android:pathData="M46,65 m-5,0 a5,5 0,1 0,10 0 a5,5 0,1 0,-10 0 M59,61 L69,61 L69,64 L59,64 Z M59,67 L69,67 L69,70 L59,70 Z" />
 </vector>

@@ -48,7 +48,7 @@ public final class WelcomeActivity extends AppCompatActivity {
     private void openApp() {
         if (opening || isFinishing()) return;
         opening = true;
-        startActivity(new Intent(this, MainActivity.class));
+        startActivity(new Intent(this, OnlineRadioActivity.class));
         finish();
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
